@@ -6,7 +6,7 @@ import {
 
 const SETTINGS_KEY = 'video_overlay_player_settings';
 
-export default function SettingsDialog({ onSave, savedSettings }) {
+export default function SettingsDialog({ onSave }) {
   const [playlist, setPlaylist] = useState([]);
   const [overlayFile, setOverlayFile] = useState(null);
   // Store last-used file names from last settings (not real File objects)
@@ -113,6 +113,7 @@ export default function SettingsDialog({ onSave, savedSettings }) {
         <Typography variant="subtitle1" gutterBottom>Playlist Videos</Typography>
         <input
           type="file"
+          aria-label="Playlist videos"
           accept="video/mp4,video/webm,video/ogg"
           multiple
           onChange={handlePlaylistChange}
@@ -139,6 +140,7 @@ export default function SettingsDialog({ onSave, savedSettings }) {
         <input
           type="file"
           accept="video/mp4"
+          aria-label="Overlay video"
           onChange={handleOverlayFileChange}
         />
         {overlayFile && <div>{overlayFile.name}</div>}

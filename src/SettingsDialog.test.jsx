@@ -9,15 +9,15 @@ describe('SettingsDialog', () => {
     expect(getByLabelText(/mute overlay/i)).toBeInTheDocument();
   });
 
-  it('calls onSave when save is clicked', () => {
+  it('starts with the selected playlist and remembers only its name', () => {
     const onSave = jest.fn();
-    const { getAllByRole } = render(<SettingsDialog savedSettings={{}} onSave={onSave} open={true} />);
-    const buttons = getAllByRole('button');
-    // Debug: log button textContent
-    buttons.forEach(btn => console.log('Button:', btn.textContent));
-    const startBtn = buttons.find(btn => /start/i.test(btn.textContent));
-    expect(startBtn).toBeDefined();
-    startBtn && fireEvent.click(startBtn);
-    expect(onSave).toHaveBeenCalled();
+    const { getByRole, getByLabelText } = render(<SettingsDialog onSave={onSave} />);
+    const file = new File([], 'clip.mp4', { type: 'video/mp4' });
+    fireEvent.change(getByLabelText('Playlist videos'), { target: { files: [file] } });
+    fireEvent.click(getByRole('button', { name: /start/i }));
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ playlist: [file] }));
+    const saved = JSON.parse(localStorage.getItem('video_overlay_player_settings'));
+    expect(saved.lastPlaylistNames).toEqual(['clip.mp4']);
+    expect(saved).not.toHaveProperty('playlist');
   });
 });

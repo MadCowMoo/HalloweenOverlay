@@ -4,6 +4,20 @@ import StaticLightningCanvas from './StaticLightningCanvas';
 
 const BUTTON_VISIBLE_MS = 3000;
 
+function useVideoURL(file) {
+  const [url, setURL] = useState();
+  useEffect(() => {
+    if (!(file instanceof Blob)) {
+      setURL(undefined);
+      return;
+    }
+    const next = URL.createObjectURL(file);
+    setURL(next);
+    return () => URL.revokeObjectURL(next);
+  }, [file]);
+  return url;
+}
+
 export default function VideoPlayer({ settings = {}, onEditSettings }) {
   const {
     playlist = [],
@@ -73,26 +87,15 @@ export default function VideoPlayer({ settings = {}, onEditSettings }) {
   // Fullscreen on mount
   useEffect(() => {
     if (containerRef.current && containerRef.current.requestFullscreen) {
-      containerRef.current.requestFullscreen();
+      containerRef.current.requestFullscreen().catch(() => {
+        // Playback can continue inline when fullscreen is unavailable.
+      });
     }
   }, []);
 
 
-  function getVideoURL(file) {
-    // Only create object URL for File/Blob objects
-    if (file instanceof File || file instanceof Blob) {
-      return URL.createObjectURL(file);
-    }
-    return '';
-  }
-
-  // When playlist files actually change, reset index
-  useEffect(() => {
-    // Create a unique signature for the playlist files
-    const fileSig = playlist.map(f => f?.name + f?.size + f?.lastModified).join(';');
-    setCurrentIdx(0);
-    // eslint-disable-next-line
-  }, [playlist.map(f => f?.name + f?.size + f?.lastModified).join(';')]);
+  const playlistURL = useVideoURL(playlist[currentIdx]);
+  const overlayURL = useVideoURL(overlayFile);
 
   return (
     <div
@@ -102,7 +105,8 @@ export default function VideoPlayer({ settings = {}, onEditSettings }) {
       {/* Playlist video: always opaque and at the bottom */}
       <video
         ref={playlistRef}
-        src={getVideoURL(playlist[currentIdx])}
+        src={playlistURL}
+        loop={playlistLoop && playlist.length === 1}
         style={{
           width: '100vw',
           height: '100vh',
@@ -121,7 +125,7 @@ export default function VideoPlayer({ settings = {}, onEditSettings }) {
       {overlayFile ? (
         <video
           ref={overlayRef}
-          src={getVideoURL(overlayFile)}
+          src={overlayURL}
           style={{
             position: 'absolute',
             top: 0,

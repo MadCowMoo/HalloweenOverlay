@@ -16,7 +16,11 @@ Open the printed URL, select one or more local videos and press Start. Leave the
 
 ## Dependency maintenance
 
-Run `npm audit` and `npm audit --omit=dev` after updates. The glob and minimatch overrides cover Jest and test-exclude. The parse5 override covers jsdom and its types. These cross upstream major-version ranges. Recheck them on Jest upgrades and remove each when a clean install without it passes both audits, tests and build.
+Run `npm audit` and `npm audit --omit=dev` after updates. The glob and minimatch overrides cover Jest and test-exclude. These cross upstream major-version ranges. Recheck them on Jest upgrades and remove each when a clean install without it passes both audits, tests and build.
+
+Jest uses `jest.environment.cjs` with `@jest/environment-jsdom-abstract` so jsdom can be updated independently. The standard Jest 30 environment pulls in jsdom 26 and the deprecated whatwg-encoding package.
+
+The npm script policy uses prebuilt file watchers. It disables install scripts for @parcel/watcher and fsevents. Revisit this policy if a platform needs a native source build.
 
 ## Optional GitHub CLI on macOS
 

@@ -4,7 +4,7 @@
 
 ## Local result • 29 December 2026
 
-Clean install on Node 24.24.0 and npm 11.21.3. Both audits returned zero vulnerabilities, all eight tests passed and the production build succeeded. Chrome verified muted playlist advance and stop, overlay replay and return to animated static. GitHub reported zero open alerts after the main branch update. The same checks passed locally on Node 26.15.1. Revisit the three test dependency overrides on future upgrades.
+Clean install on Node 24.24.0 and npm 11.21.3. Both audits returned zero vulnerabilities, all eight tests passed and the production build succeeded. Chrome verified muted playlist advance and stop, overlay replay and return to animated static. GitHub reported zero open alerts after the main branch update. The same checks passed locally on Node 26.15.1. The jsdom 31 upgrade removed the parse5 override. Revisit the remaining glob and minimatch overrides on future upgrades.
 
 | Alert package | Resolved versions |
 |---|---|

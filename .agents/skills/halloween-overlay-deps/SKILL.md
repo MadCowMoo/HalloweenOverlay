@@ -7,6 +7,6 @@ Work from the video-overlay-player package root. Refresh the [open alerts](https
 
 Compare `npm audit --package-lock-only --json` with the same command plus `--omit=dev`. npm counts affected packages including parents. Trace every installed copy with `npm explain <name>` after a clean install. Check whether production-tree tools actually enter the browser bundle.
 
-For implementation, isolate compatible lockfile changes from major migrations. Check Vite and @vitejs/plugin-react engines and peers together. If ESM is required, prefer vite.config.mjs to changing module semantics for Jest and Babel. Keep Jest and jest-environment-jsdom aligned and challenge audit suggestions to downgrade either.
+For implementation, isolate compatible lockfile changes from major migrations. Check Vite and @vitejs/plugin-react engines and peers together. If ESM is required, prefer vite.config.mjs to changing module semantics for Jest and Babel. Keep Jest and @jest/environment-jsdom-abstract aligned. Check jest.environment.cjs against the installed jsdom version.
 
 Review both manifests, run npm ci, npm test -- --runInBand and npm run build, then verify real playback. Repeat both audits and report remaining IDs separately from local fixes awaiting a main-branch rescan.

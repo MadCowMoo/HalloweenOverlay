@@ -10,7 +10,7 @@
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.21",
+    "@babel/core": "^8.1.9",
     "@babel/preset-env": "^7.29.20",
     "@babel/preset-react": "^7.29.17",
     "@jest/environment-jsdom-abstract": "^30.5.2",
